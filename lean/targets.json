@@ -24,6 +24,30 @@
           "value": "该猜想用原条目下界的取等条件刻画 1 与素数。"
         }
       },
+      "review": {
+        "boundary_cases": "At index one both sides of the equality are zero. At a prime the positive divisors are one and the prime, so each side is one.",
+        "correspondence": {
+          "conclusion": "The equality holds exactly for one and the primes. The source asks for the necessary direction and its values support the converse.",
+          "correspondence": "Unfolding the A300657 sum identifies the equality operands, domain and both directions with the exact frozen Lean proposition.",
+          "definitions": "The positive-divisor sums use sigma with exponent one. Each term is reduced modulo the corresponding positive divisor before the outer sum.",
+          "hypotheses": "The OEIS starting index one is represented by a natural number n satisfying 1 ≤ n.",
+          "reviewer": "site-review-VyOqADlF6N1F3Su8f5t6QIV7d8g5JNCQGDUh42hDjQU",
+          "scope": "The source contains one independently posed conjecture in A300657. Its cited formulas and examples supplement the definition or give particular values.",
+          "source_statement": "OEIS A300657 first COMMENTS entry asks for equality with A054024 only at the noncomposites listed by A008578."
+        },
+        "dependencies": "Target imports Mathlib for the divisor finset, sigma, remainder and primality. The separate solution uses the pinned TrureTuring result after unfolding the sequence.",
+        "domains": "All indices are positive natural numbers. Positive divisors give positive moduli and all residues are natural numbers.",
+        "evidence": {
+          "audit_sha256": "d590d8f1ac07a43281d275f73cdb39e36dbcacc65081bec0fef6b7199d0122d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fa1cd30af97d648bc853bba1f37c2ee043872ac2c0fb8a81ebbcd25f88f47c3"
+        },
+        "nonvacuity": "The domain includes one and all primes and composites. Its source example at four gives sequence value four and remainder three.",
+        "preparer": "site-publication-8fccb98cb5c1e272c39e284efc32bd5df1712432",
+        "reviewer": "site-review-VyOqADlF6N1F3Su8f5t6QIV7d8g5JNCQGDUh42hDjQU",
+        "source_sha256": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151",
+        "target_digest": "42d8bdc32a80df4f243af7fe1fb6f5b08e57049a9114abaef77b696a8069f387"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "8fccb98cb5c1e272c39e284efc32bd5df1712432",
         "sha256": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "42d8bdc32a80df4f243af7fe1fb6f5b08e57049a9114abaef77b696a8069f387"
     }
   }
