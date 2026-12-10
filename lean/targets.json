@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-144004-F0C7-KrizekA300657DivisorSumRemainderEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following equivalence hold for every positive integer $n$?\n\n$$\na(n)=\\sigma(n)\\bmod n \\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n\\text{ is prime}.\n$$",
+          "title": "Krizek’s divisor-sum remainder conjecture for one and the primes (OEIS A300657)",
+          "value": "Equality in the entry’s lower bound would characterize one and the primes."
+        },
+        "zh": {
+          "statement": "对于每个正整数 $n$，下列等价关系是否成立？\n\n$$\na(n)=\\sigma(n)\\bmod n \\quad\\Longleftrightarrow\\quad n=1\\ \\text{或}\\ n\\text{ 是素数}.\n$$",
+          "title": "Krizek 用约数和余数刻画 1 与素数的猜想（OEIS A300657）",
+          "value": "该猜想用原条目下界的取等条件刻画 1 与素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A300657, the conjecture in the first COMMENTS entry, beginning “Conjecture: a(n) = A054024(n)”. OFFSET starts at 1, FORMULA gives the sum, and AUTHOR credits Jaroslav Krizek, March 10, 2018.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Jaroslav Krizek. The fixed TrureTuring proof establishes both directions for every positive integer.",
+        "revision": "8fccb98cb5c1e272c39e284efc32bd5df1712432",
+        "sha256": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151"
+      },
+      "state": "preparing",
+      "target_digest": "42d8bdc32a80df4f243af7fe1fb6f5b08e57049a9114abaef77b696a8069f387"
+    }
+  }
 }
