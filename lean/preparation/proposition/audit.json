@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index one is included explicitly. The index zero lies outside the OEIS offset and fails the Lean hypothesis.",
+      "clause": "positive-index",
+      "conclusion": "Every allowed index must satisfy the displayed biconditional, with the quantifier governing both directions.",
+      "definitions": "Natural numbers satisfying one less than or equal to n are exactly the positive integer indices of the two sequences.",
+      "dependencies": "OEIS OFFSET at source line 184 fixes the index start and Lean uses the natural number order to express it.",
+      "hypotheses": "The sole target hypothesis is positivity of n, matching the starting index 1 in the OEIS OFFSET field.",
+      "nonvacuity": "There are allowed indices of each relevant kind, including one, primes and composite positive integers.",
+      "quantifiers": "The word every binds the same positive integer n across the sequence, the residue and the primality test.",
+      "scope_and_credit": "The condition comes from A300657 and the frozen target preserves it for the entire characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At argument one the positive divisor set is the singleton containing one, so sigma(1) equals one.",
+      "clause": "divisor-sum",
+      "conclusion": "The divisor-sum value is the input to the remainder operation at the same argument on each side.",
+      "definitions": "ArithmeticFunction.sigma with exponent one sums e to the first power over all positive divisors e of its argument.",
+      "dependencies": "The fixed module invokes ArithmeticFunction.sigma_one_apply in lines 42 and 66, matching the definition of sigma.",
+      "hypotheses": "Every application in the target is at n or at a positive divisor d of the positive index n.",
+      "nonvacuity": "Every positive argument has at least the divisor one and its sum of divisors is a well-defined natural number.",
+      "quantifiers": "The displayed definition applies for each positive argument m, and e is bound by the divisor sum at that argument.",
+      "scope_and_credit": "The frozen line expands the sigma used by OEIS A300657 and the upstream module uses the same Mathlib function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the single term is sigma(1) modulo one, and the archived first term is zero.",
+      "clause": "sequence-definition",
+      "conclusion": "The expression on the left of the equality is exactly a(n), with reduction inside the sum as in OEIS FORMULA.",
+      "definitions": "The finite sum over n.divisors takes the remainder of each sigma( d ) at its own modulus d.",
+      "dependencies": "Nat.divisors and ArithmeticFunction.sigma 1 are the same operations in Target and in the upstream a300657 definition.",
+      "hypotheses": "The outer index is positive, and membership in its divisor finset gives each summand a positive modulus.",
+      "nonvacuity": "The sum contains the term at n itself and contains other divisor terms whenever n has proper divisors.",
+      "quantifiers": "For each positive n the sum binds d over its positive divisors, and the nested sigma binds a separate divisor variable.",
+      "scope_and_credit": "Source lines 131 and 253 give the sequence definition attributed to the A300657 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The remainder modulo one is zero, which puts the first index in the equality case.",
+      "clause": "remainder",
+      "conclusion": "The right-hand equality operand in Lean and the A054024 operand in the first comment are the same remainder.",
+      "definitions": "For positive n, natural-number remainder gives the least nonnegative representative of sigma(n) modulo n.",
+      "dependencies": "The identification is supported by OEIS FORMULA and EXAMPLE at lines 253 and 269 and by archive lines 29 to 30.",
+      "hypotheses": "Positivity is the only condition required on the modulus and extends to the inner divisor moduli.",
+      "nonvacuity": "At index four the archived example includes sigma(4) modulo four equal to three, while a(4) is four.",
+      "quantifiers": "The right-hand sequence term uses the same positive index n supplied by the single universal quantifier.",
+      "scope_and_credit": "A054024 supplies the comparator sequence in the first comment and the frozen README states its formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial value and the residue at one are both zero. The prime comment and the divisor-sum residue at a prime both give one.",
+      "clause": "equality-characterization",
+      "conclusion": "The source says only for noncomposites, giving equality implies one or prime. The reverse is supported by the source values at one and at primes together with their divisor-sum remainders.",
+      "definitions": "The left side compares the A300657 divisor-remainder sum to A054024(n) and A008578 is one together with the primes.",
+      "dependencies": "The fixed result at lines 29 to 69 proves both directions for the same definitions. The target uses only Mathlib.",
+      "hypotheses": "The target tests every positive index, with no additional assumptions on its factorization.",
+      "nonvacuity": "OEIS shows equality at one and primes and illustrates a strict inequality at four, so the classes it distinguishes are present.",
+      "quantifiers": "The equivalence is within the universal scope of n and its positivity hypothesis.",
+      "scope_and_credit": "The unsigned first comment states the conjecture and the entry credits Krizek. The later formal proof is credited to TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8fa1cd30af97d648bc853bba1f37c2ee043872ac2c0fb8a81ebbcd25f88f47c3",
+  "repository": "lean4human/L4H-20261210-144004-F0C7-KrizekA300657DivisorSumRemainderEquality",
+  "reviewer_operation": "site-review-VyOqADlF6N1F3Su8f5t6QIV7d8g5JNCQGDUh42hDjQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README covers the complete positive-index conjecture at A300657 COMMENTS line 200. The OEIS definition, offset and comparator agree with the positive-divisor sums in Target. The first comment gives the necessary direction. The initial term and prime comment support the converse, so the frozen biconditional represents the characterization without changing the class of indices. The remaining source comments state facts, examples or special formulas. The pinned upstream result and its direct wrapper cover this entire target.",
+  "source_digest": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following equivalence hold for every positive integer $n$?",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma(m)=\\sum_{e\\mid m}e",
+      "id": "divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1 d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sigma(m)=\\sum_{e\\mid m}e,\\qquad a(n)=\\sum_{d\\mid n}\\bigl(\\sigma(d)\\bmod d\\bigr).\n$$",
+      "id": "sequence-definition",
+      "lean_fragment": "∑ d ∈ n.divisors, ArithmeticFunction.sigma 1 d % d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $a(n)$ is OEIS A300657, and the term $\\sigma(n)\\bmod n$ is OEIS A054024.",
+      "id": "remainder",
+      "lean_fragment": "ArithmeticFunction.sigma 1 n % n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\sigma(n)\\bmod n \\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n\\text{ is prime}.\n$$",
+      "id": "equality-characterization",
+      "lean_fragment": "((∑ d ∈ n.divisors, ArithmeticFunction.sigma 1 d % d) =\n      ArithmeticFunction.sigma 1 n % n ↔ n = 1 ∨ n.Prime)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8fccb98cb5c1e272c39e284efc32bd5df1712432",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both directions at all positive indices using the divisor finset, the usual sum of divisors and natural-number remainder.",
+      "credit": "OEIS A300657 credits Jaroslav Krizek in its AUTHOR field, dated March 10, 2018. The conjecture is in its first, unsigned COMMENTS entry. TrureTuring contributors supplied the pinned Lean proof of the full characterization.",
+      "motivation": "The OEIS entry singles out equality in a lower bound for a divisor-remainder sum. The question is whether this equality identifies one and the primes.",
+      "statement": "Does the following equivalence hold for every positive integer $n$?\n\n$$\na(n)=\\sigma(n)\\bmod n \\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n\\text{ is prime}.\n$$",
+      "title": "Krizek’s divisor-sum remainder conjecture for one and the primes (OEIS A300657)"
+    },
+    "zh": {
+      "contribution": "冻结目标以正约数有限集、通常的约数和及自然数余数写出对每个正整数适用的双向刻画。",
+      "credit": "OEIS A300657 的 AUTHOR 栏署名 Jaroslav Krizek，日期为 2018 年 3 月 10 日。猜想见未单独署名的首条评论。完整刻画的固定 Lean 证明由 TrureTuring 贡献者给出。",
+      "motivation": "OEIS 条目提出约数和余数之和的下界，并追问取等能否刻画 1 与素数。",
+      "statement": "对于每个正整数 $n$，下列等价关系是否成立？\n\n$$\na(n)=\\sigma(n)\\bmod n \\quad\\Longleftrightarrow\\quad n=1\\ \\text{或}\\ n\\text{ 是素数}.\n$$",
+      "title": "Krizek 用约数和余数刻画 1 与素数的猜想（OEIS A300657）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-144004-F0C7-KrizekA300657DivisorSumRemainderEquality",
+  "review_scope": {
+    "boundary_cases": "At index one both sides of the equality are zero. At a prime the positive divisors are one and the prime, so each side is one.",
+    "correspondence": {
+      "conclusion": "The equality holds exactly for one and the primes. The source asks for the necessary direction and its values support the converse.",
+      "correspondence": "Unfolding the A300657 sum identifies the equality operands, domain and both directions with the exact frozen Lean proposition.",
+      "definitions": "The positive-divisor sums use sigma with exponent one. Each term is reduced modulo the corresponding positive divisor before the outer sum.",
+      "hypotheses": "The OEIS starting index one is represented by a natural number n satisfying 1 ≤ n.",
+      "reviewer": "site-review-VyOqADlF6N1F3Su8f5t6QIV7d8g5JNCQGDUh42hDjQU",
+      "scope": "The source contains one independently posed conjecture in A300657. Its cited formulas and examples supplement the definition or give particular values.",
+      "source_statement": "OEIS A300657 first COMMENTS entry asks for equality with A054024 only at the noncomposites listed by A008578."
+    },
+    "dependencies": "Target imports Mathlib for the divisor finset, sigma, remainder and primality. The separate solution uses the pinned TrureTuring result after unfolding the sequence.",
+    "domains": "All indices are positive natural numbers. Positive divisors give positive moduli and all residues are natural numbers.",
+    "nonvacuity": "The domain includes one and all primes and composites. Its source example at four gives sequence value four and remainder three.",
+    "preparer": "site-publication-8fccb98cb5c1e272c39e284efc32bd5df1712432",
+    "reviewer": "site-review-VyOqADlF6N1F3Su8f5t6QIV7d8g5JNCQGDUh42hDjQU",
+    "source_sha256": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151",
+    "target_digest": "42d8bdc32a80df4f243af7fe1fb6f5b08e57049a9114abaef77b696a8069f387"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A300657, the conjecture in the first COMMENTS entry, beginning “Conjecture: a(n) = A054024(n)”. OFFSET starts at 1, FORMULA gives the sum, and AUTHOR credits Jaroslav Krizek, March 10, 2018.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Jaroslav Krizek. The fixed TrureTuring proof establishes both directions for every positive integer.",
+    "revision": "8fccb98cb5c1e272c39e284efc32bd5df1712432",
+    "sha256": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151"
+  },
+  "source_digest": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151",
+  "sources": {
+    "README.md": {
+      "sha256": "96e678c3686f98728ba7f98b5e03a726e2b73666f944c193933b2da0d08cd151"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ((∑ d ∈ n.divisors, ArithmeticFunction.sigma 1 d % d) =\n      ArithmeticFunction.sigma 1 n % n ↔ n = 1 ∨ n.Prime)\n",
+    "state": "preparing",
+    "target_digest": "42d8bdc32a80df4f243af7fe1fb6f5b08e57049a9114abaef77b696a8069f387"
+  },
+  "target_id": "proposition"
+}
